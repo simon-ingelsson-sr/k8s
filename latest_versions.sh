@@ -1,11 +1,6 @@
 image="alpine/k8s"
 
-# jq 1.6
-DEBIAN_FRONTEND=noninteractive
 #sudo apt-get update && sudo apt-get -q -y install jq
-curl -sL https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64 -o jq
-mv jq /usr/bin/jq
-chmod +x /usr/bin/jq
 
 # Get the list of all releases tags, excludes alpha, beta, rc tags
 releases=$(curl -s https://api.github.com/repos/kubernetes/kubernetes/releases | jq -r '.[].tag_name | select(test("alpha|beta|rc") | not)')
